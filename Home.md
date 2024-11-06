@@ -1,1 +1,1 @@
-Welcome to the upstreaming-to-obs-studio wiki!
+Please refer to [[TEB Beta Linux Installation]].
