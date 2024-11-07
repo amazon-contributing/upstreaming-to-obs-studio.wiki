@@ -1,11 +1,3 @@
-# Known Issue (Temporary)
-
-There is a temporary known issue with the TEB Linux Beta for users with NVIDIA GPUs with NVIDIA driver version `550.120`. After you "Start Streaming" in OBS with Enhanced Broadcasting enabled, you might see the following in a dialog box:
-
-    Your GPU version 3.3.0 NVIDIA 550.120 is not supported by Twitch Enhanced Broadcasting.
-
-This issue requires an ongoing server-side update with the deployment expected be complete by end-of-day on 2024.11.07. This Known Issue notice will be removed from the Wiki once the deployment completes.
-
 # Introduction
 
 The TEB (Twitch Enhanced Broadcasting) closed-beta program involves a custom build of OBS Studio with additional features that are being tested before upstreaming to OBS Studio. The TEB beta program supported Windows 10/11 from the start, and Linux is now supported as of November 2024. 
