@@ -39,7 +39,7 @@ This is similar to the "portable mode" concept in OBS Studio, but for flatpaks. 
 In the example below the custom data folder is called `teb-beta-fp`, located in the users home directory. You can pick any directory name and location, as long as you have write permission in the chosen directory.
 
     mkdir /home/$USER/teb-beta-fp
-    env HOME=/home/$USER/teb-beta-fp flatpak install --user obs-studio-31.0.0-beta3-enhanced-broadcasting-v38-x86_64.flatpak
+    env HOME=/home/$USER/teb-beta-fp flatpak install --user obs-studio-31.0.0-beta3-enhanced-broadcasting-v38-flatpak.flatpak
 
 The output of the command above is shown below for reference. The warning about the XDG_DATA_DIRS environment variable can be ignored for the TEB beta program:
 
@@ -131,7 +131,7 @@ Open a terminal and check which flatpak's are installed. The example below is sh
 
 In the example above both the OBS Studio stable (`30.2.3`) and beta (`31.0.0-beta2`) flatpaks are installed. We can install the TEB beta as well with the following:
 
-`flatpak install --user obs-studio-31.0.0-beta3-enhanced-broadcasting-v38-x86_64.flatpak`
+`flatpak install --user obs-studio-31.0.0-beta3-enhanced-broadcasting-v38-flatpak.flatpak`
 
 Now we have 3 variants of OBS Studio installed:
 
