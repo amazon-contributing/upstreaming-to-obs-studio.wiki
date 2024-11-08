@@ -15,6 +15,8 @@ Linux-based distributions support several software packaging and application dis
 3. Standalone build (Ubuntu 24.04) similar to the Windows-based releases where the files are decompressed into a folder and run from there
 4. Source code
 
+Please check the [GPU driver requirements](#graphics-driver-version) before starting the installation.
+
 Installation steps for each option is covered in detail in the sections below.
 
 # Flatpak
@@ -213,6 +215,16 @@ To remove the standalone build, just delete the whole folder:
 For expert users and developers who wish to compile TEB, the source code is available at the [Amazon TEB OBS Studio repository](https://github.com/amazon-contributing/upstreaming-to-obs-studio). Each release has a branch of the form `release/vXY`, for example `v38` is branch `release/v38`.
 
 # Releases
+
+## Graphics Driver Version
+
+Upstream OBS Studio provides the minimum recommended GPU driver version with each release. Your driver needs to be updated to this minimum version otherwise TEB Linux Beta may not work. Please consult upstream [OBS Studio Releases](https://github.com/obsproject/obs-studio/releases) to get the most up-to-date information.
+
+Additionally, the table below lists the minimum driver version that TEB Beta requires by the server-side validation. If there is a difference between upstream recommendation and the table below, the highest driver version should be used.
+
+| TEB Beta Release | NVIDIA Driver | Mesa Driver (for AMD) |
+|------------------|---------------|-----------------------|
+| v38 | 550.x.y (Upstream OBS: 550.54.14 or higher) | 24.0.0 or higher|
 
 ## TEB v38 Build
 
