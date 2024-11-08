@@ -4,6 +4,9 @@ The TEB (Twitch Enhanced Broadcasting) closed-beta program involves a custom bui
 
 Users outside of the closed-beta community can also use the TEB beta Linux builds, however the configuration supplied by the server will not enable advanced features available to the closed-beta community such as HEVC testing. 
 
+> [!NOTE]
+> Currently the users in the closed-beta community will not receive HEVC renditions if using the TEB Linux beta builds. An issue was identified on the server-side and a fix should be deployed by end-of-day November 15, 2024. This note will be removed once the fix is fully deployed.
+
 The instructions in this topic focus on installing the TEB beta build on Linux hosts. Please read through the options carefully and choose an option that best suits your needs. The installation steps involve the terminal/shell.
 
 It is very common for users to have a primary or stable version of OBS Studio installed for day-to-day usage, and the testers in the beta program typically have one or more additional installations of the TEB beta alongside it. This arrangement usually involves the OBS portable mode, where configuration data is stored in a location outside the common shared configuration directory. This arrangement allows each installation to keep it's configuration separate which is a good idea during beta programs and testing. Options for separating the configuration folder are covered in each section below.
