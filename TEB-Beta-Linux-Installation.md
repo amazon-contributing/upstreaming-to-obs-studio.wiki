@@ -202,6 +202,8 @@ mkdir /home/$USER/teb-beta-base
 cd /home/$USER/teb-beta-base
 tar -xf obs-studio-31.0.1-enhanced-broadcasting-v43-x86_64-ubuntu-gnu.tar.xz --one-top-level=/home/$USER/teb-beta-base/v43
 touch v43/portable_mode.txt
+# NOTE: If you had a standalone installation using `portable_mode.txt` before `v43`, move the existing `config` folder down one directory to keep the previous configuration
+mv config/ v43/
 cd v43/bin
 ./obs
 ```
