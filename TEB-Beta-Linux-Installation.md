@@ -6,7 +6,7 @@ Users outside of the closed-beta community can also use the TEB beta Linux build
 
 The instructions in this topic focus on installing the TEB beta build on Linux hosts. Please read through the options carefully and choose an option that best suits your needs. The installation steps involve the terminal/shell.
 
-It is very common for users to have a primary or stable version of OBS Studio installed for day-to-day usage, and the testers in the beta program typically have one or more additional installations of the TEB beta alongside it. This arrangement usually involves the OBS portable mode, where configuration data is stored in a location outside the common shared configuration directory. This arrangement allows each installation to keep it's configuration separate which is a good idea during beta programs and testing. Options for separating the configuration folder are covered in each section below.
+It is very common for users to have a primary or stable version of OBS Studio installed for day-to-day usage, and the testers in the beta program typically have one or more additional installations of the TEB beta alongside it. This arrangement usually involves the OBS portable mode, where configuration data is stored in a location outside the common shared configuration directory. This arrangement allows each installation to keep its configuration separate which is a good idea during beta programs and testing. Options for separating the configuration folder are covered in each section below.
 
 Linux-based distributions support several software packaging and application distribution formats, and for the TEB Linux beta we are currently providing the following:
 
@@ -35,7 +35,7 @@ This is similar to the "portable mode" concept in OBS Studio, but for flatpaks. 
 In the example below the custom data folder is called `teb-beta-fp`, located in the users home directory. You can pick any directory name and location, as long as you have write permission in the chosen directory.
 
     mkdir /home/$USER/teb-beta-fp
-    env HOME=/home/$USER/teb-beta-fp flatpak install --user obs-studio-31.0.0-enhanced-broadcasting-v42-flatpak.flatpak
+    env HOME=/home/$USER/teb-beta-fp flatpak install --user obs-studio-31.0.1-enhanced-broadcasting-v43-flatpak.flatpak
 
 The output of the command above is shown below for reference. The warning about the XDG_DATA_DIRS environment variable can be ignored for the TEB beta program:
 
@@ -89,7 +89,7 @@ To confirm it installed:
 
 ````
 Name                           Application ID                                      Version                                      Branch           Origin             Installation
-OBS Studio                     com.obsproject.Studio                               31.0.0-enhanced-broadcasting-v42             teb-beta         studio-origin      user
+OBS Studio                     com.obsproject.Studio                               31.0.1-enhanced-broadcasting-v43             teb-beta         studio-origin      user
 Mesa                           org.freedesktop.Platform.GL.default                 24.2.5                                       23.08            flathub            user
 Mesa (Extra)                   org.freedesktop.Platform.GL.default                 24.2.5                                       23.08-extra      flathub            user
 nvidia-550-120                 org.freedesktop.Platform.GL.nvidia-550-120                                                       1.4              flathub            user
@@ -127,7 +127,7 @@ Open a terminal and check which flatpak's are installed. The example below is sh
 
 In the example above both the OBS Studio stable (`30.2.3`) and beta (`31.0.0-rc1`) flatpaks are installed. We can install the TEB beta as well with the following:
 
-`flatpak install --user obs-studio-31.0.0-enhanced-broadcasting-v42-flatpak.flatpak`
+`flatpak install --user obs-studio-31.0.1-enhanced-broadcasting-v43-flatpak.flatpak`
 
 Now we have 3 variants of OBS Studio installed:
 
@@ -136,7 +136,7 @@ Now we have 3 variants of OBS Studio installed:
     Flatseal                 com.github.tchx84.Flatseal            2.3.0                                  stable      flathub        user
     OBS Studio               com.obsproject.Studio                 31.0.0-rc1                             beta        flathub-beta   user
     OBS Studio               com.obsproject.Studio                 30.2.3                                 stable      flathub        user
-    OBS Studio               com.obsproject.Studio                 31.0.0-enhanced-broadcasting-v42       teb-beta    studio3-origin user
+    OBS Studio               com.obsproject.Studio                 31.0.1-enhanced-broadcasting-v43       teb-beta    studio3-origin user
     Vertical Canvas          …project.Studio.Plugin.VerticalCanvas 1.4.10                                 stable      flathub        user
     Mesa                     org.freedesktop.Platform.GL.default   24.2.5                                 23.08       flathub        user
     ...
@@ -174,7 +174,7 @@ The DEB package was built on Ubuntu 24.04 and should be installed only on that d
 
 Download the DEB from the [TEB releases](#releases) section to a local directory then install it using:
 
-    sudo dpkg -i obs-studio-31.0.0-enhanced-broadcasting-v42-x86_64-ubuntu-gnu.deb
+    sudo dpkg -i obs-studio-31.0.1-enhanced-broadcasting-v43-x86_64-ubuntu-gnu.deb
 
 The TEB OBS Studio beta will install to `/usr/local/` and the OBS configuration directory will be shared with any other OBS Studio version installed by the user with package managers. This directory is `~/.config/obs-studio`.
 
@@ -190,31 +190,42 @@ Download the standalone build from the [TEB releases](#releases) section.
 
 The standalone build was built on Ubuntu 24.04 and might work with other distributions, however if there are issues it would be best to either build from source code or use the flatpak. The standalone build allows the build to be uncompressed in any folder and optionally (but recommended) to be run in portable mode.
 
-After installation the obs binary can be invoked with the `--portable` argument or installed with the `portable_mode.txt` file in the directory. We recommend and document the latter approach below, but there seems to be a nuance where OBS will look for the file two directories above the directory in which the binary was started. 
+After installation the obs binary can be invoked with the `--portable` argument or installed with the `portable_mode.txt` file in the directory. We recommend and document the latter approach below.
 
-To accommodate this, create a base directory for all TEB beta standalone installations and put the `portable_mode.txt` file there, only once.
+TEB Linux `v43` is based on OBS Studio 31.0.1, which includes a fix for the location of the `portable_mode.txt` file. All TEB Linux beta builds before `v43` required `portable_mode.txt` to be located two directories above the obs binary. As of `v43`, the correct behavior means the `portable_mode.txt` file is place one directory above the obs binary. The instructions below have been adjusted for the `v43` build.
 
-In the example below, the `/home/$USER/teb-beta-base` directory is used as the base folder, and `v42` is used as a convenient short name to install the release into:
+In the example below, the `/home/$USER/teb-beta-base` directory is used as the base folder in order to keep standalone installations organized, and `v43` is used as a convenient short name to install the release into:
 
+Instructions for TEB Linux beta builds starting from `v43`:
+```
+mkdir /home/$USER/teb-beta-base
+cd /home/$USER/teb-beta-base
+tar -xf obs-studio-31.0.1-enhanced-broadcasting-v43-x86_64-ubuntu-gnu.tar.xz --one-top-level=/home/$USER/teb-beta-base/v43
+touch v43/portable_mode.txt
+cd v43/bin
+./obs
+```
+
+Previous/old instructions for all TEB Linux beta builds up to and including `v42`:
 ```
 mkdir /home/$USER/teb-beta-base
 cd /home/$USER/teb-beta-base
 touch portable_mode.txt
 tar -xf obs-studio-31.0.0-enhanced-broadcasting-v42-x86_64-ubuntu-gnu.tar.xz --one-top-level=/home/$USER/teb-beta-base/v42
-cd v42/bin
+cd v43/bin
 ./obs
 ```
-Please note you must run `obs` from the `/home/$USER/teb-beta-base/v42/bin` folder otherwise it won't detect the `portable_mode.txt` file 2 directories above.
+Please note you must run `obs` from the `/home/$USER/teb-beta-base/v43/bin` folder to detect the `portable_mode.txt` file in parent directories.
 
 If portable mode was enabled properly, the OBS main window will say "Portable Mode" in the title.
 
 To remove the standalone build, just delete the whole folder:
 
-    rm -rf /home/$USER/teb-beta-base/v42
+    rm -rf /home/$USER/teb-beta-base/v43
 
 # Source Code
 
-For expert users and developers who wish to compile TEB, the source code is available at the [Amazon TEB OBS Studio repository](https://github.com/amazon-contributing/upstreaming-to-obs-studio). Each release has a branch of the form `release/vXY`, for example `v42` is branch `release/v42`.
+For expert users and developers who wish to compile TEB, the source code is available at the [Amazon TEB OBS Studio repository](https://github.com/amazon-contributing/upstreaming-to-obs-studio). Each release has a branch of the form `release/vXY`, for example `v43` is branch `release/v43`.
 
 # Releases
 
@@ -226,7 +237,7 @@ Additionally, the table below lists the minimum driver version that TEB Beta req
 
 | TEB Beta Release | NVIDIA Driver | Mesa Driver (for AMD) |
 |------------------|---------------|-----------------------|
-| v38 to v42 | 550.x.y (Upstream OBS: 550.54.14 or higher) | 24.0.0 or higher|
+| v38 to v43 | 550.x.y (Upstream OBS: 550.54.14 or higher) | 24.0.0 or higher|
 
 ## AMD GPU HEVC Vertical Resolution Issue
 
@@ -247,6 +258,25 @@ Given that the TEB beta flatpak is now running ahead of upstream OBS Studio in t
 Also note that DEB and standalone builds are not fixed and will signal the incorrect vertical resolution for 1920x1080 when using HEVC. The vertical resolution issue cannot be fixed for DEB and standalone builds within OBS. The host distribution must update FFmpeg if and when the upstream patch is merged, then the FFmpeg dependencies for OBS can be updated.
 
 
+## TEB v43 Build
+
+**Please see the [AMD GPU HEVC notes](#AMD-GPU-HEVC-vertical-resolution-issue) before installing this version.**
+
+The `v43` build flatpak build includes changes in the flatpak (that were introduced in the `v42` build) which may cause issues for some users, and should be considered experimental. 
+
+Please revert to `v41` if you run into problems.
+
+* [TEB v43 flatpak](https://d50yg09cghihd.cloudfront.net/beta-linux/obs-studio-31.0.1-enhanced-broadcasting-v43-flatpak.flatpak)
+* Ubuntu 24.04
+  * [TEB v43 DEB package](https://d50yg09cghihd.cloudfront.net/beta-linux/obs-studio-31.0.1-enhanced-broadcasting-v43-x86_64-ubuntu-gnu.deb)
+  * [TEB v43 DEB sha256](https://d50yg09cghihd.cloudfront.net/beta-linux/obs-studio-31.0.1-enhanced-broadcasting-v43-x86_64-ubuntu-gnu.deb.sha256)
+  * [TEB v43 Standalone](https://d50yg09cghihd.cloudfront.net/beta-linux/obs-studio-31.0.1-enhanced-broadcasting-v43-x86_64-ubuntu-gnu.tar.xz)
+* [TEB v43 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v43)
+
+
+<details>
+   <summary>Previous Releases</summary>
+
 ## TEB v42 Build
 
 **Please see the [AMD GPU HEVC notes](#AMD-GPU-HEVC-vertical-resolution-issue) before installing this version.**
@@ -261,10 +291,6 @@ Please revert to `v41` if you run into problems.
   * [TEB v42 DEB sha256](https://d50yg09cghihd.cloudfront.net/beta-linux/obs-studio-31.0.0-enhanced-broadcasting-v42-x86_64-ubuntu-gnu.deb.sha256)
   * [TEB v42 Standalone](https://d50yg09cghihd.cloudfront.net/beta-linux/obs-studio-31.0.0-enhanced-broadcasting-v42-x86_64-ubuntu-gnu.tar.xz)
 * [TEB v42 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v42)
-
-
-<details>
-   <summary>Previous Releases</summary>
 
 ## TEB v41 Build
 
