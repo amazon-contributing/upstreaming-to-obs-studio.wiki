@@ -8,6 +8,8 @@ Release Date: 2025.03.24.
 
 This TEB beta release is based on [OBS Studio v31.0.2](https://github.com/obsproject/obs-studio/releases/tag/31.0.2) and includes new features, changes, and bug fixes described at the link. Additionally, all upstream unreleased [changes as of 2025.03.17](https://github.com/obsproject/obs-studio/commits/master/) are also included.
 
+:warning: This release is more bleeding edge than builds from the recent past and includes many unreleased upstream OBS Studio changes.
+
 ## New Changes
 
 * Feature: Groundwork for supporting multiple canvas
