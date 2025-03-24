@@ -2,34 +2,29 @@ This topic contains the release notes for the most recent TEB (Twitch Enhanced B
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v43` release
+# TEB beta `v50` release
 
-Release Date: 2025.02.07.
+Release Date: 2025.03.24.
 
-This TEB beta release is based on [OBS Studio v31.0.1](https://github.com/obsproject/obs-studio/releases/tag/31.0.1) and includes new features, changes, and bug fixes described at the link.
+This TEB beta release is based on [OBS Studio v31.0.2](https://github.com/obsproject/obs-studio/releases/tag/31.0.2) and includes new features, changes, and bug fixes described at the link. Additionally, all upstream unreleased [changes as of 2025.03.17](https://github.com/obsproject/obs-studio/commits/master/) are also included.
 
 ## New Changes
 
-* Bug Fix: BPM: Fix potential null-pointer dereference [Upstream PR#11805](https://github.com/obsproject/obs-studio/pull/11805)
+* Feature: Groundwork for supporting multiple canvas
+* Feature Removal: Remove Client Performance Events (Twitch-internal Berryessa)
+* Feature Removal: The option to enable Simulcast when using WHIP/WebRTC Output is removed from the TEB Beta build. Refer to [Upstream PR#10885](https://github.com/obsproject/obs-studio/pull/10885)
 
 ## Previously Released Changes
 
 The following list describes changes in the TEB Beta build that were included in previous builds and are not available in the OBS Studio release. Where applicable, the upstream OBS Studio PR (pull request) is referenced.
 
-* Feature: Add support for additional pixel formats (in addition to NV12) for the canvas and automatically convert to NV12 using the GPU for texture encoders  [Upstream PR#11337](https://github.com/obsproject/obs-studio/pull/11337)
-  * This allows advanced workflows like recording in I444 while live-streaming in NV12
-  * Add GPU optimized colorspace and range conversion
 * Feature: Set the codec level properly when using AMF encoders [Upstream PR#11548](https://github.com/obsproject/obs-studio/pull/11548)
-* Feature: Send configured audio channels to GCC [Upstream PR#11141](https://github.com/obsproject/obs-studio/pull/11141)
 * Feature: Enable the Windows updater for Enhanced Broadcasting builds
-* Feature: Add an option to enable Simulcast when using WHIP/WebRTC Output
 * Feature: Stream Delay and “Enable Network Optimizations” / “Enable TCP Pacing” are now compatible with Enhanced Broadcasting and have been re-enabled.
-* Feature: Client Performance Events (Twitch-internal Berryessa)
 * Feature: Dynamic Bitrate (beta) Support
 * Feature: Core Plugin File Checksum Validation
 * Feature Removal: Remove PresentMon telemetry
 * Bugfix: Fix a bug in the interaction between enabling Enhanced Broadcasting and Dynamic bitrate (beta)
-* Bugfix: Fix automatic reconnection behavior (i.e. when disconnected after 48 hours when running a 24/7 broadcast) [Upstream PR#11452](https://github.com/obsproject/obs-studio/pull/11452)
 
 ## TEB-Linux: Previously released changes
 
@@ -45,8 +40,7 @@ The following list describes <ins>Linux-specific changes</ins> in the TEB Beta b
 * Bug Fix (flatpak only): Fix AMD HEVC VAAPI vertical resolution (1920x1080)
   * Note: The fix only applies to flatpak. DEB and standalone builds will send the wrong vertical resolution for HEVC 1080p (1920x1088)
   * Applied an FFmpeg patch
-  * Updated KDE runtime to 6.8 to get libva >= 1.2
-  * Updated libdatachannel to v0.22.3
+  * KDE 6.8 runtime is now used upstream
 
 ## Changes merged upstream in OBS Studio
 
@@ -63,9 +57,15 @@ The following list describes changes that have been merged in the OBS Studio rel
 * Bugfix: [Prevent reconnect loop when stream key has become invalid](https://github.com/obsproject/obs-studio/pull/11304)
 * Improvement: [Set preferred encoder format to NV12 for multitrack encoders](https://github.com/obsproject/obs-studio/pull/11336)
 * Bugfix: [Amazon IVS auto mode is broken](https://github.com/obsproject/obs-studio/pull/11525)
+* Bug Fix: BPM: Fix potential null-pointer dereference [Upstream PR#11805](https://github.com/obsproject/obs-studio/pull/11805)
+* Feature: Add support for additional pixel formats (in addition to NV12) for the canvas and automatically convert to NV12 using the GPU for texture encoders  [Upstream PR#11337](https://github.com/obsproject/obs-studio/pull/11337)
+  * This allows advanced workflows like recording in I444 while live-streaming in NV12
+  * Add GPU optimized colorspace and range conversion
+* Feature: Send configured audio channels to GCC [Upstream PR#11141](https://github.com/obsproject/obs-studio/pull/11141)
+* Bugfix: Fix automatic reconnection behavior (i.e. when disconnected after 48 hours when running a 24/7 broadcast) [Upstream PR#11452](https://github.com/obsproject/obs-studio/pull/11452)
 
 # Builds and Source Code
 
-* [Windows TEB beta v43 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.0.1-enhanced-broadcasting-v43-windows-x64.zip)
+* [Windows TEB beta v50 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.0.2-enhanced-broadcasting-v50-windows-x64.zip)
 * Linux builds: Please refer to [[TEB Beta Linux Installation]]
-* [TEB beta v43 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v43)
+* [TEB beta v50 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v50)
