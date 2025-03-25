@@ -4,7 +4,7 @@ For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
 # TEB beta `v50` release
 
-Release Date: 2025.03.24.
+Release Date: 2025.03.25.
 
 This TEB beta release is based on [OBS Studio v31.0.2](https://github.com/obsproject/obs-studio/releases/tag/31.0.2) and includes new features, changes, and bug fixes described at the link. Additionally, all upstream unreleased [changes as of 2025.03.17](https://github.com/obsproject/obs-studio/commits/master/) are also included.
 
