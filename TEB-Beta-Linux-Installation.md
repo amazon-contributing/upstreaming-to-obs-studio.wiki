@@ -239,7 +239,8 @@ Additionally, the table below lists the minimum driver version that TEB Beta req
 
 | TEB Beta Release | NVIDIA Driver | Mesa Driver (for AMD) |
 |------------------|---------------|-----------------------|
-| v38 to v50 | 550.x.y (Upstream OBS: 550.54.14 or higher) | 24.0.0 or higher|
+| v38 to v43 | 550.54.14 (Upstream OBS: 550.54.14) | 24.0.0 |
+| v50 | 570.0 (Upstream OBS: 570.0) | 24.0.0 |
 
 ## AMD GPU HEVC Vertical Resolution Issue
 

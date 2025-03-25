@@ -10,6 +10,8 @@ This TEB beta release is based on [OBS Studio v31.0.2](https://github.com/obspro
 
 :warning: This release is more bleeding edge than builds from the recent past and includes many unreleased upstream OBS Studio changes.
 
+ℹ️ For NVIDIA GPUs, `v50` requires NVIDIA driver version 570.0 or higher (this applies to both Windows and Linux).
+
 ## New Changes
 
 * Feature: Groundwork for supporting multiple canvas
