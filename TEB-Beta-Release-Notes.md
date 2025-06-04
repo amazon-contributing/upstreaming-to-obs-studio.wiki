@@ -1,29 +1,25 @@
-This topic contains the release notes for the most recent TEB (Twitch Enhanced Broadcasting) OBS Studio beta build. 
+This topic contains the release notes for the most recent TEB (Twitch Enhanced Broadcasting) OBS Studio beta build.
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v51` release
+# TEB beta `v53` release
 
-Release Date: 2025.04.25.
+Release Date: 2025.06.04.
 
-This TEB beta release is based on [OBS Studio v31.0.3](https://github.com/obsproject/obs-studio/releases/tag/31.0.3) and includes new features, changes, and bug fixes described at the link. Additionally, all upstream unreleased [changes as of 2025.04.23](https://github.com/obsproject/obs-studio/commits/master/) are also included.
+This TEB beta release is based on [OBS Studio v31.1-beta1](https://github.com/obsproject/obs-studio/releases/tag/31.1.0-beta1) and includes new features, changes, and bug fixes described at the link.
 
-:warning: This release is more bleeding edge than builds from the recent past and includes many unreleased upstream OBS Studio changes.
-
-ℹ️ For NVIDIA GPUs, `v51` requires NVIDIA driver version 570.0 or higher (this applies to both Windows and Linux).
+ℹ️ For NVIDIA GPUs, `v53` requires NVIDIA driver version 550.0 or higher (this has been **downgraded from 570 from previous beta releases).
 
 ## New Changes
 
-* Feature: Workaround for flashing/hanging browser docks [Upstream obs-browser PR#482](https://github.com/obsproject/obs-browser/pull/482)
-* Feature: Improve multitrack dynamic bitrate support for AMD-based GPUs
+* Feature: Improved detection for Hardware Accelearted GPU Scheduling (HAGS)
 
 ## Previously Released Changes
 
 The following list describes changes in the TEB Beta build that were included in previous builds and are not available in the OBS Studio release. Where applicable, the upstream OBS Studio PR (pull request) is referenced.
 
-* Feature: Set the codec level properly when using AMF encoders [Upstream PR#11548](https://github.com/obsproject/obs-studio/pull/11548)
+* Feature: Improve multitrack dynamic bitrate support for AMD-based GPUs
 * Feature: Enable the Windows updater for Enhanced Broadcasting builds
-* Feature: Stream Delay [Upstream PR#12003](https://github.com/obsproject/obs-studio/pull/12003) and “Enable Network Optimizations” / “Enable TCP Pacing” [Upstream PR#12004](https://github.com/obsproject/obs-studio/pull/12004) are now compatible with Enhanced Broadcasting and have been re-enabled.
 * Feature: Dynamic Bitrate (beta) Support
 * Feature: Core Plugin File Checksum Validation
 * Feature Removal: Remove PresentMon telemetry
@@ -31,18 +27,13 @@ The following list describes changes in the TEB Beta build that were included in
 * Feature Removal: Remove Client Performance Events (Twitch-internal Berryessa)
 * Feature Removal: The option to enable Simulcast when using WHIP/WebRTC Output is removed from the TEB Beta build. Refer to [Upstream PR#10885](https://github.com/obsproject/obs-studio/pull/10885)
 
-## TEB-Linux: Previously released changes
-
-The following list describes <ins>Linux-specific changes</ins> in the TEB Beta build that are not available in the OBS Studio release. Where applicable, the upstream OBS Studio PR (pull request) is referenced.
-
-* Improvement: Enable JACK and PulseAudio for non-flatpak builds
-* Bug Fix (flatpak only): Fix AMD HEVC VAAPI vertical resolution (1920x1080)  [Upstream PR#11998](https://github.com/obsproject/obs-studio/pull/11998)
-  * Note: The fix only applies to flatpak. DEB and standalone builds will send the wrong vertical resolution for HEVC 1080p (1920x1088)
-
 ## Changes merged upstream in OBS Studio
 
 The following list describes changes that have been merged in the OBS Studio release:
 
+* Feature: Workaround for flashing/hanging browser docks [Upstream obs-browser PR#482](https://github.com/obsproject/obs-browser/pull/482)
+* Feature: Set the codec level properly when using AMF encoders [Upstream PR#11548](https://github.com/obsproject/obs-studio/pull/11548)
+* Feature: Stream Delay [Upstream PR#12003](https://github.com/obsproject/obs-studio/pull/12003) and “Enable Network Optimizations” / “Enable TCP Pacing” [Upstream PR#12004](https://github.com/obsproject/obs-studio/pull/12004) are now compatible with Enhanced Broadcasting and have been re-enabled.
 * Feature: [Amazon IVS Support for FindIngest](https://github.com/obsproject/obs-studio/pull/10634)
 * Feature: [Broadcast Performance Metrics (Timestamps & Frame Counters)](https://github.com/obsproject/obs-studio/pull/11004)
 * Bugfix: [Improve timestamp alignment for advanced codecs (AV1)](https://github.com/obsproject/obs-studio/pull/10996)
