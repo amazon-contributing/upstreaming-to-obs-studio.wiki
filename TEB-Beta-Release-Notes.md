@@ -58,6 +58,5 @@ The following list describes changes that have been merged in the OBS Studio rel
 
 # Builds and Source Code
 
-* [Windows TEB beta v51 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.0.3-enhanced-broadcasting-v51-windows-x64.zip)
-* Linux builds: Please refer to [[TEB Beta Linux Installation]]
-* [TEB beta v51 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v51)
+* [Windows TEB beta v53 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.1.0-beta1-enhanced-broadcasting-v53-windows-x64.zip)
+* [TEB beta v53 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v53)
