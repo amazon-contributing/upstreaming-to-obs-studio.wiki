@@ -2,17 +2,18 @@ This topic contains the release notes for the most recent TEB (Twitch Enhanced B
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v53` release
+# TEB beta `v54` release
 
-Release Date: 2025.06.04.
+Release Date: 2025.06.25.
 
-This TEB beta release is based on [OBS Studio v31.1-beta1](https://github.com/obsproject/obs-studio/releases/tag/31.1.0-beta1) and includes new features, changes, and bug fixes described at the link.
+This TEB beta release is based on [OBS Studio v31.1-rc1](https://github.com/obsproject/obs-studio/releases/tag/31.1.0-rc1) and includes new features, changes, and bug fixes described at the link.
 
-ℹ️ For NVIDIA GPUs, `v53` requires NVIDIA driver version 550.0 or higher (this has been **downgraded from 570 from previous beta releases).
+ℹ️ For NVIDIA GPUs, `v54` requires NVIDIA driver version 550.0 or higher (this has been **downgraded from 570 from previous beta releases).
 
 ## New Changes
 
-* Feature: Improved detection for Hardware Accelearted GPU Scheduling (HAGS)
+* Bugfix: Prevent temporary encoder stalls from permanently increasing stream delay
+    * We're still looking into increased delay due to dropped frames (e.g. https://discord.com/channels/1171528364000018442/1374243967759290419)
 
 ## Previously Released Changes
 
@@ -22,10 +23,8 @@ The following list describes changes in the TEB Beta build that were included in
 * Feature: Enable the Windows updater for Enhanced Broadcasting builds
 * Feature: Dynamic Bitrate (beta) Support
 * Feature: Core Plugin File Checksum Validation
-* Feature Removal: Remove PresentMon telemetry
+* Feature: Improved detection for Hardware Accelearted GPU Scheduling (HAGS)
 * Bugfix: Fix a bug in the interaction between enabling Enhanced Broadcasting and Dynamic bitrate (beta)
-* Feature Removal: Remove Client Performance Events (Twitch-internal Berryessa)
-* Feature Removal: The option to enable Simulcast when using WHIP/WebRTC Output is removed from the TEB Beta build. Refer to [Upstream PR#10885](https://github.com/obsproject/obs-studio/pull/10885)
 
 ## Changes merged upstream in OBS Studio
 
@@ -58,5 +57,5 @@ The following list describes changes that have been merged in the OBS Studio rel
 
 # Builds and Source Code
 
-* [Windows TEB beta v53 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.1.0-beta1-enhanced-broadcasting-v53-windows-x64.zip)
-* [TEB beta v53 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v53)
+* [Windows TEB beta v54 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.1.0-rc1-enhanced-broadcasting-v54-windows-x64.zip)
+* [TEB beta v54 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v54)
