@@ -2,23 +2,24 @@ This topic contains the release notes for the most recent TEB (Twitch Enhanced B
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v54` release
+# TEB beta `v55` release
 
-Release Date: 2025.06.25.
+Release Date: 2025.07.15.
 
-This TEB beta release is based on [OBS Studio v31.1-rc1](https://github.com/obsproject/obs-studio/releases/tag/31.1.0-rc1) and includes new features, changes, and bug fixes described at the link.
+This TEB beta release is based on [OBS Studio v31.1.1](https://github.com/obsproject/obs-studio/releases/tag/31.1.1) and includes new features, changes, and bug fixes described at the link.
 
-ℹ️ For NVIDIA GPUs, `v54` requires NVIDIA driver version 550.0 or higher (this has been **downgraded from 570 from previous beta releases).
+ℹ️ For NVIDIA GPUs, `v55` requires NVIDIA driver version 550.0 or higher (this has been **downgraded from 570 from previous beta releases).
 
 ## New Changes
 
-* Bugfix: Prevent temporary encoder stalls from permanently increasing stream delay
-    * We're still looking into increased delay due to dropped frames (e.g. https://discord.com/channels/1171528364000018442/1374243967759290419)
+* Bugfix: Updated latency recovery mechanism to more sophisticated version that should avoid bursty network usage
 
 ## Previously Released Changes
 
 The following list describes changes in the TEB Beta build that were included in previous builds and are not available in the OBS Studio release. Where applicable, the upstream OBS Studio PR (pull request) is referenced.
 
+* Bugfix: Prevent temporary encoder stalls from permanently increasing stream delay
+    * We're still looking into increased delay due to dropped frames (e.g. https://discord.com/channels/1171528364000018442/1374243967759290419)
 * Feature: Improve multitrack dynamic bitrate support for AMD-based GPUs
 * Feature: Enable the Windows updater for Enhanced Broadcasting builds
 * Feature: Dynamic Bitrate (beta) Support
@@ -57,5 +58,5 @@ The following list describes changes that have been merged in the OBS Studio rel
 
 # Builds and Source Code
 
-* [Windows TEB beta v54 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-31.1.0-rc1-enhanced-broadcasting-v54-windows-x64.zip)
-* [TEB beta v54 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v54)
+* [Windows TEB beta v55 build]()
+* [TEB beta v55 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v55)
