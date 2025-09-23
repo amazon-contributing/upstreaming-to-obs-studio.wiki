@@ -2,11 +2,11 @@ This topic contains the release notes for the most recent TEB (Twitch Enhanced B
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v58` release
+# TEB beta `v59` release
 
-Release Date: 2025.09.09.
+Release Date: 2025.09.23.
 
-This TEB beta release is based on [OBS Studio v32.0.0-beta2](https://github.com/obsproject/obs-studio/releases/tag/32.0.0-beta2) and includes new features, changes, and bug fixes described at the link.
+This TEB beta release is based on [OBS Studio v32.0.0](https://github.com/obsproject/obs-studio/releases/tag/32.0.0) and includes new features, changes, and bug fixes described at the link.
 
 ## New Changes
 
@@ -57,5 +57,5 @@ The following list describes changes that have been merged in the OBS Studio rel
 
 # Builds and Source Code
 
-* [Windows TEB beta v58 build](https://d50yg09cghihd.cloudfront.net/beta/32.0.0-beta2-enhanced-broadcasting-v58-windows-x64.zip)
-* [TEB beta v58 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v58)
+* [Windows TEB beta v59 build](https://d50yg09cghihd.cloudfront.net/beta/32.0.0-enhanced-broadcasting-v59-windows-x64.zip)
+* [TEB beta v59 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v59)
