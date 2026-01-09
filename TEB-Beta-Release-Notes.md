@@ -2,15 +2,15 @@ This topic contains the release notes for the most recent TEB (Twitch Enhanced B
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v60` release
+# TEB beta `v61` release
 
-Release Date: 2025.10.02.
+Release Date: 2025.01.09.
 
-This TEB beta release is based on [OBS Studio v32.0.1](https://github.com/obsproject/obs-studio/releases/tag/32.0.1) and includes new features, changes, and bug fixes described at the link.
+This TEB beta release is based on [OBS Studio v32.0.4](https://github.com/obsproject/obs-studio/releases/tag/32.0.4) and includes new features, changes, and bug fixes described at the link.
 
 ## New Changes
 
-* Fixed HEVC caption data using the wrong SEI type, causing playback errors on some devices
+* Fixed Dual-Format streams not showing the correct canvas after reconnecting due to a network issue
 
 ## Previously Released Changes
 
@@ -22,6 +22,7 @@ The following list describes changes in the TEB Beta build that were included in
 * Feature: Core Plugin File Checksum Validation
 * Feature: Enable the Windows updater for Enhanced Broadcasting builds
 * Bugfix: Fix a bug in the interaction between enabling Enhanced Broadcasting and Dynamic bitrate (beta)
+* Bugfix: Fixed HEVC caption data using the wrong SEI type, causing playback errors on some devices
 
 ## Changes merged upstream in OBS Studio
 
@@ -57,5 +58,5 @@ The following list describes changes that have been merged in the OBS Studio rel
 
 # Builds and Source Code
 
-* [Windows TEB beta v60 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-32.0.1-enhanced-broadcasting-v60-windows-x64.zip)
-* [TEB beta v60 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v60)
+* [Windows TEB beta v61 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-32.0.4-enhanced-broadcasting-v61-windows-x64.zip)
+* [TEB beta v61 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v61)
