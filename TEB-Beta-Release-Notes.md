@@ -2,15 +2,18 @@ This topic contains the release notes for the most recent TEB (Twitch Enhanced B
 
 For all previous releases, please refer to [[TEB Beta Release Notes Archive]].
 
-# TEB beta `v61` release
+# TEB beta `v62` release
 
-Release Date: 2025.01.09.
+Release Date: 2026.03.13.
 
-This TEB beta release is based on [OBS Studio v32.0.4](https://github.com/obsproject/obs-studio/releases/tag/32.0.4) and includes new features, changes, and bug fixes described at the link.
+This TEB beta release is based on [OBS Studio v32.1.0](https://github.com/obsproject/obs-studio/releases/tag/32.1.0) and includes new features, changes, and bug fixes described at the link.
 
 ## New Changes
 
-* Fixed Dual-Format streams not showing the correct canvas after reconnecting due to a network issue
+* Added an experimental "Bicubic with interpolation" scale filter
+    + Testing has showed better quality/performance compared to regular Bicubic
+    + Will be enabled for Enhanced Broadcasting later, but can already be used for recording or single-track streaming
+* Fixed canvases malfunctioning after changing main OBS video settings (e.g. FPS)
 
 ## Previously Released Changes
 
@@ -22,7 +25,6 @@ The following list describes changes in the TEB Beta build that were included in
 * Feature: Core Plugin File Checksum Validation
 * Feature: Enable the Windows updater for Enhanced Broadcasting builds
 * Bugfix: Fix a bug in the interaction between enabling Enhanced Broadcasting and Dynamic bitrate (beta)
-* Bugfix: Fixed HEVC caption data using the wrong SEI type, causing playback errors on some devices
 
 ## Changes merged upstream in OBS Studio
 
@@ -55,8 +57,9 @@ The following list describes changes that have been merged in the OBS Studio rel
 * Bugfix: HEVC video packet priority is now set correctly which should help avoid player errors when dropping frames due to network congestion [Upstream PR#12474](https://github.com/obsproject/obs-studio/pull/12474)
 * Bugfix: Supported codecs sent to the configuration API will no longer include unsupported codecs (e.g. HEVC on pre-Turing NVIDIA GPUs) [Upstream PR#12419](https://github.com/obsproject/obs-studio/pull/12419)
 * Bugfix: Prevent temporary encoder stalls from permanently increasing stream delay [Upstream PR#12316](https://github.com/obsproject/obs-studio/pull/12316)
+* Bugfix: Fixed HEVC caption data using the wrong SEI type, causing playback errors on some devices [Upstream PR#12992](https://github.com/obsproject/obs-studio/pull/12992)
 
 # Builds and Source Code
 
-* [Windows TEB beta v61 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-32.0.4-enhanced-broadcasting-v61-windows-x64.zip)
-* [TEB beta v61 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v61)
+* [Windows TEB beta v62 build](https://d50yg09cghihd.cloudfront.net/beta/obs-studio-32.1.0-enhanced-broadcasting-v62-windows-x64.zip)
+* [TEB beta v62 source code](https://github.com/amazon-contributing/upstreaming-to-obs-studio/tree/release/v62)
